@@ -81,11 +81,13 @@ GROQ_API_KEY = os.environ.get('GROQ_API_KEY')
 GROQ_MODEL = 'openai/gpt-oss-120b'
 
 # Groq client
-client = Groq(api_key=GROQ_API_KEY)
+client = Groq(api_key=GROQ_API_KEY) if GROQ_API_KEY else None
 
 
 @app.route('/api/generate', methods=['POST'])
 def generate():
+    if client is None:
+        return jsonify({'error': 'GROQ_API_KEY is not configured on the server'}), 500
     try:
         data = request.get_json()
         user_message = data.get('message', '')

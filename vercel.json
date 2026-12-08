@@ -1,0 +1,10 @@
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "functions": {
+    "api/generate.py": {
+      "includeFiles": ["backend/**"],
+      "maxDuration": 60
+    }
+  }
+}
