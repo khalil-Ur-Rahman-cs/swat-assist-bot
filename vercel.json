@@ -3,7 +3,7 @@
   "outputDirectory": "dist",
   "functions": {
     "api/generate.py": {
-      "includeFiles": ["backend/**"],
+      "includeFiles": "backend/**",
       "maxDuration": 60
     }
   }
